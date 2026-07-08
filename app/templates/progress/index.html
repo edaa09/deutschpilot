@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+{% block title %}Progress - DeutschPilot{% endblock %}
+
+{% block content %}
+<h1>Your progress</h1>
+
+<section class="stats">
+  <div class="stat"><div class="value">{{ avg_quiz }}%</div><div class="label">Average quiz score</div></div>
+  <div class="stat"><div class="value">{{ attempts | length }}</div><div class="label">Quizzes taken</div></div>
+  <div class="stat"><div class="value">{{ avg_writing }}</div><div class="label">Average writing score</div></div>
+</section>
+
+<h2>Vocabulary by level</h2>
+{% for row in vocab_by_level %}
+<div style="margin-bottom:0.9rem">
+  <div style="display:flex;justify-content:space-between">
+    <span><strong>{{ row.level }}</strong> - {{ row.learned }}/{{ row.total }} learned</span>
+    <span class="muted">{{ row.percent }}%</span>
+  </div>
+  <div class="bar"><span style="width: {{ row.percent }}%"></span></div>
+</div>
+{% endfor %}
+
+<h2>Quiz history</h2>
+{% if attempts %}
+<table>
+  <thead><tr><th>When</th><th>Focus</th><th>Level</th><th>Score</th></tr></thead>
+  <tbody>
+    {% for a in attempts %}
+    <tr>
+      <td>{{ a.created_at.strftime("%d %b %H:%M") }}</td>
+      <td>{{ a.skill }}</td>
+      <td>{{ a.cefr_level }}</td>
+      <td>{{ a.score }}/{{ a.total }} ({{ a.percentage }}%)</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% else %}
+<p class="muted">No quizzes yet. <a href="{{ url_for('quiz.index') }}">Take your first quiz.</a></p>
+{% endif %}
+
+<h2>Writing history</h2>
+{% if submissions %}
+<table>
+  <thead><tr><th>When</th><th>Score</th><th></th></tr></thead>
+  <tbody>
+    {% for s in submissions %}
+    <tr>
+      <td>{{ s.created_at.strftime("%d %b %H:%M") }}</td>
+      <td>{{ s.score if s.score is not none else "-" }}</td>
+      <td><a href="{{ url_for('writing.result', submission_id=s.id) }}">View</a></td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% else %}
+<p class="muted">No writing yet. <a href="{{ url_for('writing.index') }}">Try a writing task.</a></p>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,7 @@
+{% extends "base.html" %}
+{% block title %}Page not found - DeutschPilot{% endblock %}
+{% block content %}
+<h1>404</h1>
+<p class="lead">We couldn't find that page.</p>
+<p><a class="btn" href="{{ url_for('main.index') }}">Back to home</a></p>
+{% endblock %}

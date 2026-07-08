@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+{% block title %}DeutschPilot - your Goethe study companion{% endblock %}
+
+{% block content %}
+<section>
+  <h1>Prepare for your Goethe exam</h1>
+  <p class="lead">
+    Learn vocabulary, study grammar, test yourself with quizzes, and get AI
+    feedback on your writing - all in one place, for levels A1 to B2.
+  </p>
+</section>
+
+<section class="stats">
+  <div class="stat">
+    <div class="value">{{ stats.learned_words }}/{{ stats.total_words }}</div>
+    <div class="label">Words learned</div>
+  </div>
+  <div class="stat">
+    <div class="value">{{ stats.quizzes_taken }}</div>
+    <div class="label">Quizzes taken</div>
+  </div>
+  <div class="stat">
+    <div class="value">{{ stats.writing_pieces }}</div>
+    <div class="label">Writing pieces</div>
+  </div>
+</section>
+
+<section>
+  <h2>Start studying</h2>
+  <div class="grid">
+    <a href="{{ url_for('vocabulary.index') }}"><div class="card"><h3>Vocabulary</h3><p>Browse words with articles, plurals and examples.</p></div></a>
+    <a href="{{ url_for('grammar.index') }}"><div class="card"><h3>Grammar</h3><p>Clear explanations and study tips per level.</p></div></a>
+    <a href="{{ url_for('quiz.index') }}"><div class="card"><h3>Quiz</h3><p>Test your vocabulary and grammar knowledge.</p></div></a>
+    <a href="{{ url_for('writing.index') }}"><div class="card"><h3>Writing</h3><p>Write German and get AI-powered corrections.</p></div></a>
+  </div>
+</section>
+
+{% if recent_quiz %}
+<section>
+  <h2>Recent quizzes</h2>
+  <table>
+    <thead>
+      <tr><th>When</th><th>Focus</th><th>Level</th><th>Score</th></tr>
+    </thead>
+    <tbody>
+      {% for attempt in recent_quiz %}
+      <tr>
+        <td>{{ attempt.created_at.strftime("%d %b %H:%M") }}</td>
+        <td>{{ attempt.skill }}</td>
+        <td>{{ attempt.cefr_level }}</td>
+        <td>{{ attempt.score }}/{{ attempt.total }} ({{ attempt.percentage }}%)</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</section>
+{% endif %}
+{% endblock %}

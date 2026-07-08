@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}Quiz in progress - DeutschPilot{% endblock %}
+
+{% block content %}
+<h1>Answer the questions</h1>
+<p class="muted">{{ questions | length }} question(s). Pick one answer for each.</p>
+
+<form method="post" action="{{ url_for('quiz.submit') }}">
+  {% for question in questions %}
+  <div class="question">
+    <strong>{{ loop.index }}. {{ question.question }}</strong>
+    <span class="badge">{{ question.cefr_level }}</span>
+    <div class="options">
+      {% for choice in question.choices %}
+      <label class="option">
+        <input type="radio" name="q{{ question.id }}" value="{{ loop.index0 }}" required />
+        <span>{{ choice }}</span>
+      </label>
+      {% endfor %}
+    </div>
+  </div>
+  {% endfor %}
+
+  <button class="btn" type="submit">Check my answers</button>
+</form>
+{% endblock %}

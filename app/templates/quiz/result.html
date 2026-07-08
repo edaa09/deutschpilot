@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}Quiz results - DeutschPilot{% endblock %}
+
+{% block content %}
+<h1>Your result: {{ attempt.score }}/{{ attempt.total }} ({{ attempt.percentage }}%)</h1>
+<p class="muted">
+  {% if attempt.percentage >= 80 %}Excellent work! Keep it up.
+  {% elif attempt.percentage >= 50 %}Good effort - review the ones you missed.
+  {% else %}Keep practising - review the explanations below.{% endif %}
+</p>
+
+{% for item in results %}
+<div class="question">
+  <strong>{{ loop.index }}. {{ item.question.question }}</strong>
+  <div class="options">
+    {% for choice in item.question.choices %}
+    <div class="option
+      {%- if loop.index0 == item.question.correct_index %} correct
+      {%- elif loop.index0 == item.given_index %} wrong{% endif %}">
+      <span>{{ choice }}</span>
+      {% if loop.index0 == item.question.correct_index %}<span class="tag-learned">&#10003; correct</span>{% endif %}
+    </div>
+    {% endfor %}
+  </div>
+  {% if item.question.explanation %}
+    <p class="muted" style="margin-top:0.6rem">{{ item.question.explanation }}</p>
+  {% endif %}
+</div>
+{% endfor %}
+
+<p>
+  <a class="btn" href="{{ url_for('quiz.index') }}">Try another quiz</a>
+  <a class="btn btn-secondary" href="{{ url_for('progress.index') }}">See progress</a>
+</p>
+{% endblock %}

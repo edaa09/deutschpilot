@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{% block title %}DeutschPilot{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/app.css') }}" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand" href="{{ url_for('main.index') }}">DeutschPilot</a>
+        <nav class="nav">
+          <a href="{{ url_for('vocabulary.index') }}">Vocabulary</a>
+          <a href="{{ url_for('grammar.index') }}">Grammar</a>
+          <a href="{{ url_for('quiz.index') }}">Quiz</a>
+          <a href="{{ url_for('writing.index') }}">Writing</a>
+          <a href="{{ url_for('progress.index') }}">Progress</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="container">
+      {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+          <div class="flashes">
+            {% for category, message in messages %}
+              <div class="flash flash-{{ category }}">{{ message }}</div>
+            {% endfor %}
+          </div>
+        {% endif %}
+      {% endwith %}
+
+      {% block content %}{% endblock %}
+    </main>
+
+    <footer class="footer">
+      <div class="container">DeutschPilot &middot; Goethe A1&ndash;B2 &middot; a student project</div>
+    </footer>
+
+    <script src="{{ url_for('static', filename='js/app.js') }}" defer></script>
+  </body>
+</html>

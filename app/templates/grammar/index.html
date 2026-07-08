@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}Grammar - DeutschPilot{% endblock %}
+
+{% block content %}
+<h1>Grammar</h1>
+<p class="muted">Short, clear lessons with study tips for each level.</p>
+
+<div class="filters">
+  <a href="{{ url_for('grammar.index') }}" class="{{ 'active' if not selected_level }}">All levels</a>
+  {% for level in levels %}
+    <a href="{{ url_for('grammar.index', level=level) }}"
+       class="{{ 'active' if selected_level == level }}">{{ level }}</a>
+  {% endfor %}
+</div>
+
+<div class="grid">
+  {% for topic in topics %}
+    <a href="{{ url_for('grammar.detail', topic_id=topic.id) }}">
+      <div class="card">
+        <span class="badge">{{ topic.cefr_level }}</span>
+        <h3>{{ topic.title }}</h3>
+        <p>{{ topic.summary }}</p>
+      </div>
+    </a>
+  {% else %}
+    <p class="muted">No topics yet. Run <code>flask seed</code> to add starter content.</p>
+  {% endfor %}
+</div>
+{% endblock %}
