@@ -1,0 +1,8 @@
+# DeutschPilot - runtime dependencies
+# A small, focused stack that one student can understand end to end.
+
+Flask==3.1.3                 # web framework
+Flask-SQLAlchemy==3.1.1      # ORM integration
+SQLAlchemy==2.0.51           # database toolkit (pulled in by Flask-SQLAlchemy)
+python-dotenv==1.2.2         # load configuration from a .env file
+openai==2.44.0               # AI writing correction (optional at runtime)

@@ -1,0 +1,25 @@
+[project]
+name = "deutschpilot"
+version = "0.1.0"
+description = "A friendly web app for preparing for the Goethe German exams (A1-B2)."
+readme = "README.md"
+requires-python = ">=3.11"
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "W", "F", "I", "B", "UP"]
+
+[tool.ruff.lint.per-file-ignores]
+# The seed file is mostly long content strings; wrapping them hurts readability.
+"app/seed.py" = ["E501"]
+
+[tool.black]
+line-length = 100
+target-version = ["py312"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
