@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}Quiz - DeutschPilot{% endblock %}
+
+{% block content %}
+<h1>Quiz</h1>
+<p class="muted">Choose what to practise, then answer up to 10 questions.</p>
+
+<form method="post" action="{{ url_for('quiz.start') }}" class="card" style="max-width:28rem">
+  <label for="skill">Focus</label>
+  <select name="skill" id="skill">
+    {% for skill in skills %}
+      <option value="{{ skill }}">{{ skill | capitalize }}</option>
+    {% endfor %}
+  </select>
+
+  <label for="level">Level</label>
+  <select name="level" id="level">
+    <option value="all">All levels</option>
+    {% for level in levels %}
+      <option value="{{ level }}">{{ level }}</option>
+    {% endfor %}
+  </select>
+
+  <p style="margin-top:1.25rem">
+    <button class="btn" type="submit">Start quiz</button>
+  </p>
+</form>
+{% endblock %}

@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block title %}Writing - DeutschPilot{% endblock %}
+
+{% block content %}
+<h1>Writing practice</h1>
+<p class="muted">Write a German text and get instant AI feedback and a score.</p>
+
+<h2>Goethe-style tasks</h2>
+<div class="grid">
+  {% for prompt in prompts %}
+    <a href="{{ url_for('writing.task', prompt_id=prompt.id) }}">
+      <div class="card">
+        <span class="badge">{{ prompt.cefr_level }}</span>
+        <h3>{{ prompt.title }}</h3>
+        <p>{{ prompt.prompt }}</p>
+      </div>
+    </a>
+  {% endfor %}
+  <a href="{{ url_for('writing.free') }}">
+    <div class="card">
+      <span class="badge">free</span>
+      <h3>Free writing</h3>
+      <p>Write about anything you like and get feedback.</p>
+    </div>
+  </a>
+</div>
+
+{% if recent %}
+<h2>Your recent writing</h2>
+<table>
+  <thead><tr><th>When</th><th>Score</th><th></th></tr></thead>
+  <tbody>
+    {% for s in recent %}
+    <tr>
+      <td>{{ s.created_at.strftime("%d %b %H:%M") }}</td>
+      <td>{{ s.score if s.score is not none else "-" }}</td>
+      <td><a href="{{ url_for('writing.result', submission_id=s.id) }}">View feedback</a></td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endif %}
+{% endblock %}

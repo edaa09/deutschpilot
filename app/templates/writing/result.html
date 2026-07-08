@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}Writing feedback - DeutschPilot{% endblock %}
+
+{% block content %}
+<p><a class="muted" href="{{ url_for('writing.index') }}">&larr; Back to writing</a></p>
+<h1>Feedback</h1>
+{% if submission.score is not none %}
+  <div class="stat" style="max-width:12rem">
+    <div class="value">{{ submission.score }}</div>
+    <div class="label">Score / 100</div>
+  </div>
+{% endif %}
+
+{% if submission.prompt_text %}
+  <h2>Task</h2>
+  <p class="muted">{{ submission.prompt_text }}</p>
+{% endif %}
+
+<h2>What you wrote</h2>
+<div class="correction">{{ submission.student_text }}</div>
+
+{% if submission.corrected_text %}
+<h2>Corrected version</h2>
+<div class="correction">{{ submission.corrected_text }}</div>
+{% endif %}
+
+<h2>Comments</h2>
+<div class="correction">{{ submission.feedback }}</div>
+
+<p><a class="btn" href="{{ url_for('writing.index') }}">Write another</a></p>
+{% endblock %}

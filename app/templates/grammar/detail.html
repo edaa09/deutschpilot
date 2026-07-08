@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}{{ topic.title }} - DeutschPilot{% endblock %}
+
+{% block content %}
+<p><a class="muted" href="{{ url_for('grammar.index') }}">&larr; Back to grammar</a></p>
+<span class="badge">{{ topic.cefr_level }}</span>
+<h1>{{ topic.title }}</h1>
+<p class="lead">{{ topic.summary }}</p>
+
+<h2>Explanation</h2>
+<p>{{ topic.explanation }}</p>
+
+{% if topic.example %}
+<h2>Examples</h2>
+<div class="correction">{{ topic.example }}</div>
+{% endif %}
+
+{% if topic.tips %}
+<h2>Study tips</h2>
+<p>{{ topic.tips }}</p>
+{% endif %}
+
+<p style="margin-top:2rem">
+  <a class="btn" href="{{ url_for('quiz.index') }}">Test yourself in the quiz</a>
+</p>
+{% endblock %}

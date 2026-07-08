@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block title %}Vocabulary - DeutschPilot{% endblock %}
+
+{% block content %}
+<h1>Vocabulary</h1>
+<p class="muted">Learn each noun together with its article and plural.</p>
+
+<div class="filters">
+  <a href="{{ url_for('vocabulary.index', category=selected_category) }}"
+     class="{{ 'active' if not selected_level }}">All levels</a>
+  {% for level in levels %}
+    <a href="{{ url_for('vocabulary.index', level=level, category=selected_category) }}"
+       class="{{ 'active' if selected_level == level }}">{{ level }}</a>
+  {% endfor %}
+</div>
+
+<table>
+  <thead>
+    <tr><th>Word</th><th>English</th><th>Plural</th><th>Example</th><th>Level</th><th></th></tr>
+  </thead>
+  <tbody>
+    {% for word in words %}
+    <tr>
+      <td><strong>{{ word.display }}</strong></td>
+      <td>{{ word.english }}</td>
+      <td>{{ word.plural or "-" }}</td>
+      <td class="muted">{{ word.example_de }}</td>
+      <td><span class="badge">{{ word.cefr_level }}</span></td>
+      <td>
+        <form method="post" action="{{ url_for('vocabulary.toggle_learned', word_id=word.id) }}">
+          {% if word.progress and word.progress.is_learned %}
+            <button class="btn btn-secondary btn-sm" type="submit">&#10003; Learned</button>
+          {% else %}
+            <button class="btn btn-sm" type="submit">Mark learned</button>
+          {% endif %}
+        </form>
+      </td>
+    </tr>
+    {% else %}
+    <tr><td colspan="6" class="muted">No words found. Run <code>flask seed</code> to add starter content.</td></tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}
