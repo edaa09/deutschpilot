@@ -9,6 +9,7 @@ tables first).
 from __future__ import annotations
 
 from flask import Flask
+from sqlalchemy import func
 
 from app.extensions import db
 from app.models import (
@@ -421,11 +422,16 @@ def seed_database() -> dict[str, int]:
     db.session.add_all(WritingPrompt(**data) for data in WRITING_PROMPTS)
     db.session.commit()
 
+    # Report the real row counts (queried after commit) so the summary always
+    # reflects what is actually stored in the database.
+    def _count(model: type) -> int:
+        return db.session.scalar(db.select(func.count()).select_from(model)) or 0
+
     return {
-        "words": len(WORDS),
-        "grammar_topics": len(GRAMMAR),
-        "quiz_questions": len(QUIZZES),
-        "writing_prompts": len(WRITING_PROMPTS),
+        "words": _count(Word),
+        "grammar_topics": _count(GrammarTopic),
+        "quiz_questions": _count(QuizQuestion),
+        "writing_prompts": _count(WritingPrompt),
     }
 
 
